@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sergiy Vasylyev - Research & Astrophotography</title>
+    <title>Sergiy S. Vasylyev - Astrophysics</title>
+    <meta name="description" content="Sergiy S. Vasylyev, Department of Astronomy &amp; Astrophysics, University of California, San Diego">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-50">
     <!-- Navigation -->
     <nav class="bg-gray-800 text-white p-4">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="#" class="text-xl font-bold"></a>
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <a href="#" class="text-xl font-bold">Sergiy Vasylyev</a>
             <div class="space-x-4">
                 <a href="#about" class="hover:text-gray-300">About</a>
                 <a href="#research" class="hover:text-gray-300">Research</a>
                 <a href="#gallery" class="hover:text-gray-300">Gallery</a>
+                <a href="#talks" class="hover:text-gray-300">Talks</a>
                 <a href="#tools" class="hover:text-gray-300">Tools</a>
                 <a href="#contact" class="hover:text-gray-300">Contact</a>
             </div>
@@ -23,9 +25,10 @@
 
     <!-- Hero Section -->
     <header class="bg-gray-900 text-white py-20">
-        <div class="container mx-auto text-center">
+        <div class="container mx-auto text-center px-4">
             <h1 class="text-4xl font-bold mb-4">Sergiy S. Vasylyev</h1>
-            <p class="text-xl">Ph.D. Candidate in Astrophysics | Astrophotographer</p>
+            <p class="text-xl">Postdoctoral Researcher in Astrophysics | Astrophotographer</p>
+            <p class="text-lg mt-2 text-gray-300">University of California, San Diego</p>
         </div>
     </header>
 
@@ -35,15 +38,16 @@
             <h2 class="text-3xl font-bold mb-8 text-center">About Me</h2>
             <div class="flex flex-col md:flex-row items-center gap-8">
                 <div class="md:w-1/3">
-                    <img src="images/sv_profile.jpg" alt="Profile Photo" class="rounded-full w-64 h-64 mx-auto object-cover">
+                    <img src="images/sv_profile_web.jpg" alt="Profile Photo" class="rounded-full w-64 h-64 mx-auto object-cover">
                 </div>
                 <div class="md:w-2/3">
                     <p class="text-lg mb-4">
-                        I am a 6th year Ph.D Student in the Astronomy Department at the University of California, Berkeley.
+                        I am a postdoctoral researcher at the University of California, San Diego. I received my Ph.D. in Astrophysics from UC Berkeley in 2025, advised by Prof. Alexei V. Filippenko, and my B.S. in Physics from UC Santa Barbara.
                     </p>
-                    <p class="text-lg">
-                        My research primarily focuses on follow-up of astrophysical transients, from supernovae to gravitational wave sources.
+                    <p class="text-lg mb-4">
+                        I study supernovae to understand how massive stars lose mass in the final stages of their lives.
                     </p>
+                    <a href="files/Vasylyev_CV.pdf" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">CV (PDF)</a>
                 </div>
             </div>
         </div>
@@ -54,23 +58,82 @@
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold mb-8 text-center">Research</h2>
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-bold mb-4">Current Research</h3>
-                    <p class="mb-4"></p>
-                    <ul class="list-disc list-inside">
-                        <li>Applications of polarimetry in time domain astrophysics</li>
-                        <li>Ultraviolet and optical spectroscopy of Type II supernovae</li>
-                        <li>Circumstellar environments around massive stars</li>
-                    </ul>
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold mb-4">Current Research</h3>
+                        <ul class="list-disc pl-5 mb-4">
+                            <li>Applications of polarimetry in time domain astrophysics</li>
+                            <li>Ultraviolet and optical spectroscopy of Type II supernovae</li>
+                            <li>Circumstellar environments of massive stars</li>
+                            <li>Radiative transfer modeling of supernovae</li>
+                            <li>Gravitational wave follow-up</li>
+                        </ul>
+                        <p>I lead the spectroscopic data reduction and classification for PASSTA, a public survey of young, nearby supernovae, and I am PI of a three-year Gemini Large and Long Program.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <img src="images/sn2023ixf_polarization.png" alt="Continuum polarization and position angle of SN 2023ixf over the first ten days, with a schematic of the ejecta emerging from the circumstellar material" class="w-full">
+                        <p class="text-sm text-gray-600 mt-4">Continuum polarization and position angle of SN 2023ixf, adapted from <a href="https://doi.org/10.3847/2041-8213/acf1a3" class="text-blue-600 hover:text-blue-800">Vasylyev et al. (2023)</a>.</p>
+                    </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-bold mb-4">Publications</h3>
+                    <h3 class="text-xl font-bold mb-4">First-Author Publications</h3>
                     <ul class="space-y-4">
-                        <li>[Publication 1]</li>
-                        <li>[Publication 2]</li>
-                        <li>[Publication 3]</li>
+                        <li>
+                            <a href="https://arxiv.org/abs/2607.15342" class="text-blue-600 hover:text-blue-800">Ultraviolet to Infrared Spectroscopy of the Type Ibn SN 2023tsz Suggests a Lower-Mass Progenitor</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Hosseinzadeh, Dessart, et al. 2026, submitted to ApJ, arXiv:2607.15342</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/ae323f" class="text-blue-600 hover:text-blue-800">Spectropolarimetric Evolution of SN 2023ixf: An Asymmetric Explosion in a Confined Aspherical Circumstellar Medium</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Dessart, Yang, et al. 2026, ApJ, 1000, 18</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.1093/mnras/stad3352" class="text-blue-600 hover:text-blue-800">Spectropolarimetry of the Type IIP Supernova 2021yja: An Unusually High Continuum Polarization during the Photospheric Phase</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Yang, Patra, et al. 2024, MNRAS, 527, 3106</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/2041-8213/ad0e6b" class="text-blue-600 hover:text-blue-800">Early-Time Ultraviolet and Optical Hubble Space Telescope Spectroscopy of the Type II Supernova 2022wsp</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Vogl, Yang, et al. 2023, ApJL, 959, L26</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/2041-8213/acf1a3" class="text-blue-600 hover:text-blue-800">Early Time Spectropolarimetry of the Aspherical Type II Supernova SN 2023ixf</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Yang, Filippenko, et al. 2023, ApJL, 955, L37</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/ac7220" class="text-blue-600 hover:text-blue-800">Early-Time Ultraviolet Spectroscopy and Optical Follow-up Observations of the Type IIP Supernova 2021yja</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev, Filippenko, Vogl, et al. 2022, ApJ, 934, 134</span>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/abb5f9" class="text-blue-600 hover:text-blue-800">A Measurement of the Hubble Constant Using Gravitational Waves from the Binary Merger GW190814</a><br>
+                            <span class="text-sm text-gray-600">Vasylyev &amp; Filippenko 2020, ApJ, 902, 149</span>
+                        </li>
                     </ul>
                 </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow mt-8">
+                <h3 class="text-xl font-bold mb-4">Selected Co-Authored Publications</h3>
+                <ul class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <li>
+                        <a href="https://doi.org/10.3847/1538-4357/ae89a8" class="text-blue-600 hover:text-blue-800">SN 2021ukt: A Transitional Supernova with a Short Plateau and Persistent Interaction</a><br>
+                        <span class="text-sm text-gray-600">Pichay, Vasylyev, Liddle, et al. 2026, ApJ, 1007, 13</span>
+                    </li>
+                    <li>
+                        <a href="https://doi.org/10.1126/sciadv.adx2925" class="text-blue-600 hover:text-blue-800">An Axisymmetric Shock Breakout Indicated by Prompt Polarized Emission from the Type II Supernova 2024ggi</a><br>
+                        <span class="text-sm text-gray-600">Yang, Wen, Wang, et al. 2025, Science Advances, 11, eadx2925</span>
+                    </li>
+                    <li>
+                        <a href="https://doi.org/10.3847/1538-4357/ade0bf" class="text-blue-600 hover:text-blue-800">SN 2023ixf in the Pinwheel Galaxy M101: From Shock Breakout to the Nebular Phase</a><br>
+                        <span class="text-sm text-gray-600">Zheng, Dessart, Filippenko, et al. 2025, ApJ, 988, 61</span>
+                    </li>
+                    <li>
+                        <a href="https://doi.org/10.1051/0004-6361/202452327" class="text-blue-600 hover:text-blue-800">Spectropolarimetric Modeling of Interacting Type II Supernovae. Application to Early-Time Observations of SN 1998S</a><br>
+                        <span class="text-sm text-gray-600">Dessart, Leonard, Vasylyev, &amp; Hillier 2025, A&amp;A, 696, L12</span>
+                    </li>
+                    <li>
+                        <a href="https://doi.org/10.1038/nature24291" class="text-blue-600 hover:text-blue-800">Optical Emission from a Kilonova Following a Gravitational-Wave-Detected Neutron-Star Merger</a><br>
+                        <span class="text-sm text-gray-600">Arcavi, Hosseinzadeh, Howell, et al. 2017, Nature, 551, 64</span>
+                    </li>
+                </ul>
+                <p class="mt-6"><a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Vasylyev%2C%20Sergiy%22&amp;sort=date%20desc%2C%20bibcode%20desc" class="text-blue-600 hover:text-blue-800">Full publication list on NASA ADS</a></p>
             </div>
         </div>
     </section>
@@ -78,99 +141,77 @@
     <!-- Gallery Section -->
     <section id="gallery" class="py-16">
         <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-8 text-center">Astrophotography Gallery</h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Gallery Item 1 -->
-                <div class="space-y-2">
-                    <img src="/api/placeholder/400/300" alt="Astrophoto 1" class="w-full h-64 object-cover rounded">
-                    <h3 class="font-bold">Image Title</h3>
-                    <p class="text-sm text-gray-600">Technical details about the photo</p>
+            <h2 class="text-3xl font-bold mb-8 text-center">Gallery</h2>
+            <div class="max-w-2xl mx-auto space-y-2">
+                <a href="images/sn2026ahvu_roman.jpg"><img src="images/sn2026ahvu_roman.jpg" alt="Color image of the barred spiral galaxy NGC 1433 from the Roman Space Telescope, with SN 2026ahvu marked southwest of the nucleus" class="w-full rounded"></a>
+                <h3 class="font-bold">SN 2026ahvu in NGC 1433</h3>
+                <p class="text-sm text-gray-600">Roman Space Telescope, November 2026. F062 (blue), F158 (green), F213 (red). Data: MAST, program 1089.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Talks Section -->
+    <section id="talks" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Talks, Outreach, and Awards</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Selected Talks</h3>
+                    <ul class="space-y-2">
+                        <li><span class="font-bold">2026</span> The Many Faces of Interaction in Supernovae, San Diego State University</li>
+                        <li><span class="font-bold">2026</span> The Many Faces of Interaction in Type II SNe, SNII-RSG, San Pedro de Atacama, Chile</li>
+                        <li><span class="font-bold">2025</span> Seminar, University of California, San Diego</li>
+                        <li><span class="font-bold">2025</span> Seminar, University of Texas at Austin</li>
+                        <li><span class="font-bold">2025</span> Aspherical Stellar Explosions, Cook’s Branch, Texas</li>
+                        <li><span class="font-bold">2024</span> Aspherical Stellar Explosions: Insights from the Spectropolarimetry of SN 2023ixf, SN 2023ixf Conference, Garching, Germany</li>
+                    </ul>
                 </div>
-                <!-- Gallery Item 2 -->
-                <div class="space-y-2">
-                    <img src="/api/placeholder/400/300" alt="Astrophoto 2" class="w-full h-64 object-cover rounded">
-                    <h3 class="font-bold">Image Title</h3>
-                    <p class="text-sm text-gray-600">Technical details about the photo</p>
-                </div>
-                <!-- Gallery Item 3 -->
-                <div class="space-y-2">
-                    <img src="/api/placeholder/400/300" alt="Astrophoto 3" class="w-full h-64 object-cover rounded">
-                    <h3 class="font-bold">Image Title</h3>
-                    <p class="text-sm text-gray-600">Technical details about the photo</p>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Teaching and Outreach</h3>
+                    <ul class="space-y-2">
+                        <li><span class="font-bold">2024</span> Beyond the Naked Eye: From the Big Bang to Black Holes, UC Berkeley Astronomy Night (invited)</li>
+                        <li><span class="font-bold">2023</span> Interview for the UC Berkeley press release on SN 2023ixf (<a href="https://news.berkeley.edu/2023/08/29/releases-20230828-6895045/" class="text-blue-600 hover:text-blue-800">Berkeley News</a>)</li>
+                        <li><span class="font-bold">2022–2025</span> UC Berkeley Astronomy Night organizer</li>
+                        <li><span class="font-bold">2023, 2024</span> Mathematics and Physical Sciences (MPS) Scholarship mentor and Berkeley Physics-and-Astro Undergraduate Research Scholar (BPURS) sponsor</li>
+                        <li><span class="font-bold">2021–2022</span> Wonderfest Science Envoy</li>
+                    </ul>
+                    <h3 class="text-xl font-bold mt-8 mb-4">Awards and Fellowships</h3>
+                    <ul class="space-y-2">
+                        <li><span class="font-bold">2025</span> Mary Elizabeth Uhl Prize</li>
+                        <li><span class="font-bold">2024</span> Robert J. Trumpler Graduate Student Excellence Award</li>
+                        <li><span class="font-bold">2021</span> Outstanding Graduate Student Instructor Award</li>
+                        <li><span class="font-bold">2019–2025</span> Steven Nelson Fellowship</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Tools Section -->
-    <section id="tools" class="bg-gray-100 py-16">
+    <section id="tools" class="py-16">
         <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-8 text-center">Astronomy Tools</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <p class="text-center mb-8">
-                        Interactive tools to help with astronomical calculations and visualizations.
-                    </p>
-                    
-                    <!-- Tool cards grid -->
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <!-- Tool Card 1 -->
-                        <div class="border rounded-lg p-4 transition-transform hover:scale-105">
-                            <h3 class="text-xl font-bold mb-2">P-Cygni Simulator</h3>
-                            <p class="mb-4 text-gray-700">Compute a P-Cygni profile using formalism from Kasen+02</p>
-                            <a href="tools/pcygni-simulator.html" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Open Tool</a>
-                        </div>
-                        
-                        <!-- Tool Card 2 -->
-                        <div class="border rounded-lg p-4 transition-transform hover:scale-105">
-                            <h3 class="text-xl font-bold mb-2">SNR Estimator</h3>
-                            <p class="mb-4 text-gray-700">Estimate signal-to-noise ratios for various telescope and instrument configurations.</p>
-                            <a href="tools/snr-estimator.html" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Open Tool</a>
-                        </div>
-                        
-                        <!-- Tool Card 3 -->
-                        <div class="border rounded-lg p-4 transition-transform hover:scale-105">
-                            <h3 class="text-xl font-bold mb-2">Image Stacking Simulator</h3>
-                            <p class="mb-4 text-gray-700">Simulate results of different image stacking techniques for astrophotography.</p>
-                            <a href="tools/stacking-simulator.html" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Open Tool</a>
-                        </div>
-                        
-                        <!-- Tool Card 4 -->
-                        <div class="border rounded-lg p-4 transition-transform hover:scale-105">
-                            <h3 class="text-xl font-bold mb-2">Spectral Line Identifier</h3>
-                            <p class="mb-4 text-gray-700">Interactive tool to identify spectral lines in astronomical spectra.</p>
-                            <a href="tools/spectral-identifier.html" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Open Tool</a>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-8 text-center">
-                        <p class="text-gray-700 italic">
-                            These tools are provided for educational and research purposes. 
-                            Please cite if used in publications.
-                        </p>
-                    </div>
-                </div>
+            <h2 class="text-3xl font-bold mb-8 text-center">Tools</h2>
+            <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-bold mb-2">P-Cygni Simulator</h3>
+                <p class="mb-4 text-gray-700">P-Cygni line profile and its inversion, from Kasen et al. (2002)</p>
+                <a href="tools/pcygni-simulator.html" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Open</a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16">
+    <section id="contact" class="bg-gray-100 py-16">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold mb-8 text-center">Contact</h2>
             <div class="max-w-2xl mx-auto">
                 <div class="bg-white p-6 rounded-lg shadow">
-                    <p class="text-center mb-4">
-                        Feel free to reach out for research collaborations or astrophotography discussions.
-                    </p>
                     <div class="text-center space-y-2">
-                        <p>Email: sergiy_vasylyev@berkeley.edu</p>
-                        <p>Department of Astronomy</p>
-                        <p>University of California, Berkeley</p>
+                        <p>Email: <a href="mailto:svasylyev@ucsd.edu" class="text-blue-600 hover:text-blue-800">svasylyev@ucsd.edu</a></p>
+                        <p>Department of Astronomy &amp; Astrophysics</p>
+                        <p>University of California, San Diego</p>
                         <div class="flex justify-center space-x-4 mt-4">
-                            <a href="#" class="text-blue-600 hover:text-blue-800">LinkedIn</a>
-                            <a href="#" class="text-blue-600 hover:text-blue-800">GitHub</a>
-                            <a href="#" class="text-blue-600 hover:text-blue-800">Twitter</a>
+                            <a href="https://github.com/svasyly" class="text-blue-600 hover:text-blue-800">GitHub</a>
+                            <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Vasylyev%2C%20Sergiy%22&amp;sort=date%20desc%2C%20bibcode%20desc" class="text-blue-600 hover:text-blue-800">NASA ADS</a>
                         </div>
                     </div>
                 </div>
@@ -180,7 +221,7 @@
 
     <footer class="bg-gray-800 text-white py-8">
         <div class="container mx-auto px-4 text-center">
-            <p>&copy; 2024 Sergiy S. Vasylyev. All rights reserved.</p>
+            <p>&copy; 2026 Sergiy S. Vasylyev.</p>
         </div>
     </footer>
 </body>

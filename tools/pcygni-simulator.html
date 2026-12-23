@@ -6,7 +6,20 @@
     <title>P-Cygni Profile Simulator - Sergiy Vasylyev</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.2/plotly.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" rel="stylesheet">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
     <style>
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.25rem 0;
+        }
+        @media (max-width: 640px) {
+            .katex-display {
+                font-size: 0.72em;
+            }
+        }
         .slider-container {
             width: 100%;
             margin-bottom: 1rem;
@@ -32,6 +45,7 @@
                 <a href="../index.html#about" class="hover:text-gray-300">About</a>
                 <a href="../index.html#research" class="hover:text-gray-300">Research</a>
                 <a href="../index.html#gallery" class="hover:text-gray-300">Gallery</a>
+                <a href="../index.html#talks" class="hover:text-gray-300">Talks</a>
                 <a href="../index.html#tools" class="hover:text-gray-300">Tools</a>
                 <a href="../index.html#contact" class="hover:text-gray-300">Contact</a>
             </div>
@@ -43,7 +57,7 @@
         <div class="container mx-auto text-center px-4">
             <h1 class="text-4xl font-bold mb-4">P-Cygni Profile Simulator</h1>
             <p class="text-xl max-w-3xl mx-auto">
-                Interactive tool for simulating P-Cygni spectral line profiles in stellar atmospheres using the Sobolev approximation
+                Line profiles in the Sobolev approximation
             </p>
         </div>
     </header>
@@ -51,22 +65,22 @@
     <main class="container mx-auto px-4 py-8">
         <!-- Controls and Plot Section -->
         <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Model Parameters -->
                 <div class="bg-gray-50 p-4 rounded-lg">
-                    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Model Parameters</h2>
+                    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Model</h2>
                     
                     <div class="slider-container">
                         <div class="slider-label">
-                            <label for="vph-slider">v<sub>ph</sub> (km/s):</label>
+                            <label for="vph-slider">\(v_\mathrm{ph}\) (km/s):</label>
                             <span id="vph-value" class="slider-value">10000</span>
                         </div>
-                        <input type="range" id="vph-slider" min="0" max="30000" step="500" value="10000" class="w-full">
+                        <input type="range" id="vph-slider" min="1000" max="30000" step="500" value="10000" class="w-full">
                     </div>
                     
                     <div class="slider-container">
                         <div class="slider-label">
-                            <label for="tau0-slider">τ₀:</label>
+                            <label for="tau0-slider">\(\tau_0\):</label>
                             <span id="tau0-value" class="slider-value">5</span>
                         </div>
                         <input type="range" id="tau0-slider" min="0" max="200" step="0.1" value="5" class="w-full">
@@ -74,7 +88,7 @@
                     
                     <div class="slider-container">
                         <div class="slider-label">
-                            <label for="n-tau-slider">τ(r) ∝ r<sup>(-n)</sup>:</label>
+                            <label for="n-tau-slider">\(\tau(r) \propto r^{-n}\), \(n\):</label>
                             <span id="n-tau-value" class="slider-value">8</span>
                         </div>
                         <input type="range" id="n-tau-slider" min="1" max="20" step="0.1" value="8" class="w-full">
@@ -83,14 +97,14 @@
                     <div class="mb-4">
                         <label for="source-type" class="block mb-2">Source Function:</label>
                         <select id="source-type" class="w-full p-2 border rounded">
-                            <option value="dilution">Resonance Scattering (W(r))</option>
-                            <option value="power">Power Law (r^(-n))</option>
+                            <option value="dilution">Resonance Scattering</option>
+                            <option value="power">Power Law</option>
                         </select>
                     </div>
                     
                     <div class="slider-container" id="n-source-container">
                         <div class="slider-label">
-                            <label for="n-source-slider">S(r) ∝ r<sup>(-n)</sup>:</label>
+                            <label for="n-source-slider">\(S(r) \propto r^{-m}\), \(m\):</label>
                             <span id="n-source-value" class="slider-value">2</span>
                         </div>
                         <input type="range" id="n-source-slider" min="0" max="6" step="0.1" value="2" class="w-full" disabled>
@@ -99,11 +113,11 @@
                 
                 <!-- Display Settings -->
                 <div class="bg-gray-50 p-4 rounded-lg">
-                    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Display Settings</h2>
+                    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Display</h2>
                     
                     <div class="slider-container">
                         <div class="slider-label">
-                            <label for="rmax-slider">r<sub>max</sub>/r<sub>ph</sub>:</label>
+                            <label for="rmax-slider">\(r_\mathrm{max}/r_\mathrm{ph}\):</label>
                             <span id="rmax-value" class="slider-value">5</span>
                         </div>
                         <input type="range" id="rmax-slider" min="2" max="10" step="0.5" value="5" class="w-full">
@@ -111,27 +125,27 @@
                     
                     <div class="mb-4">
                         <label class="inline-flex items-center">
-                            <input type="checkbox" id="show-inversion" class="form-checkbox">
-                            <span class="ml-2">Show τ(r) from inversion formula</span>
+                            <input type="checkbox" id="show-inversion" class="form-checkbox" checked>
+                            <span class="ml-2">Show \(\tau(r)\) and \(S(r)\) from inversion</span>
                         </label>
                     </div>
                     
                     <div class="mb-4">
                         <label class="inline-flex items-center">
                             <input type="checkbox" id="fixed-y-axis" class="form-checkbox" checked>
-                            <span class="ml-2">Fixed Y-axis scale [0,1.2]</span>
+                            <span class="ml-2">Fixed flux axis</span>
                         </label>
                     </div>
                     
                     <div class="mb-4">
                         <label class="inline-flex items-center">
                             <input type="checkbox" id="fixed-x-axis" class="form-checkbox" checked>
-                            <span class="ml-2">Fixed X-axis scale</span>
+                            <span class="ml-2">Fixed velocity axis</span>
                         </label>
                     </div>
                     
                     <div class="mb-4">
-                        <label class="block mb-2">Velocity zoom:</label>
+                        <label class="block mb-2">Velocity range:</label>
                         <div class="flex space-x-2">
                             <button id="zoom-full" class="px-3 py-1 border rounded bg-blue-100">Full</button>
                             <button id="zoom-profile" class="px-3 py-1 border rounded bg-blue-500 text-white">Profile</button>
@@ -140,127 +154,69 @@
                     </div>
                 </div>
                 
-                <!-- Plot Controls and Info -->
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Information</h2>
-                    
-                    <div class="bg-blue-50 p-3 rounded-lg mb-4">
-                        <h3 class="font-bold text-blue-800 mb-2">Profile Regions</h3>
-                        <div class="flex items-center mb-2">
-                            <div class="w-4 h-4 bg-blue-200 mr-2"></div>
-                            <span>Blue Side (v ≤ -v<sub>ph</sub>)</span>
-                        </div>
-                        <div class="flex items-center mb-2">
-                            <div class="w-4 h-4 bg-blue-100 mr-2"></div>
-                            <span>Midregion (-v<sub>ph</sub> < v < 0)</span>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="w-4 h-4 bg-red-200 mr-2"></div>
-                            <span>Red Side (v ≥ 0)</span>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-yellow-50 p-3 rounded-lg">
-                        <h3 class="font-bold text-yellow-800 mb-2">Current Values</h3>
-                        <div id="current-values" class="text-sm space-y-1">
-                            <p>Photospheric velocity: <span id="info-vph">10000</span> km/s</p>
-                            <p>Optical depth (τ₀): <span id="info-tau0">5.0</span></p>
-                            <p>Optical depth power law: <span id="info-n-tau">8.0</span></p>
-                            <p>Source function: <span id="info-source-type">Dilution factor</span></p>
-                            <p id="info-n-source-container">Source function power law: <span id="info-n-source">2.0</span></p>
-                        </div>
-                    </div>
-                </div>
             </div>
             
             <!-- Plots -->
             <div class="mt-6 grid grid-cols-1 gap-6">
                 <div class="w-full bg-white border rounded-lg shadow-lg p-4">
-                    <h3 class="text-xl font-bold mb-2 text-center">P-Cygni Profile in Velocity Space</h3>
+                    <h3 class="text-xl font-bold mb-2 text-center">Line Profile</h3>
                     <div id="pcygni-plot" class="w-full" style="height: 400px;"></div>
                 </div>
                 
-                <div class="w-full bg-white border rounded-lg shadow-lg p-4">
-                    <h3 class="text-xl font-bold mb-2 text-center">Physical Profiles</h3>
-                    <div id="physical-plot" class="w-full" style="height: 400px;"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="w-full bg-white border rounded-lg shadow-lg p-4">
+                        <h3 class="text-xl font-bold mb-2 text-center">Optical Depth</h3>
+                        <div id="tau-plot" class="w-full" style="height: 360px;"></div>
+                    </div>
+                    <div class="w-full bg-white border rounded-lg shadow-lg p-4">
+                        <h3 class="text-xl font-bold mb-2 text-center">Source Function</h3>
+                        <div id="source-plot" class="w-full" style="height: 360px;"></div>
+                    </div>
                 </div>
             </div>
         </div>
         
         <!-- Theory Section -->
         <div class="bg-white rounded-lg shadow-lg p-6">
-            <h2 class="text-3xl font-bold mb-6 text-center">P-Cygni Profile Theory</h2>
+            <h2 class="text-3xl font-bold mb-6 text-center">Equations</h2>
             
             <div class="prose prose-lg max-w-none">
                 <p class="text-center text-gray-600 mb-6">
-                    Based on "A Complete Analytic Inversion of Supernova Lines in the Sobolev Approximation" 
-                    by Kasen et al. (2002, ApJ, 565, 380)
+                    <a href="https://doi.org/10.1086/324136" class="text-blue-600 hover:text-blue-800">Kasen et al. (2002, ApJ, 565, 380)</a>
                 </p>
                 
-                <h3 class="text-xl font-bold mt-6 mb-4">Key Equations:</h3>
-                <ul class="list-disc list-inside">
-                    <li>Optical depth: τ(r) = τ₀ (r/r<sub>ph</sub>)<sup>(-n)</sup></li>
-                    <li>Escape probability: f(r) = e<sup>(-τ(r))</sup></li>
-                    <li>Source function (resonance scattering): S(r) = I<sub>ph</sub> × W(r) = I<sub>ph</sub> × (1/2)[1-√(1-(r<sub>ph</sub>/r)²)]</li>
-                    <li>Source function (power law): S(r) = I<sub>ph</sub> × (r/r<sub>ph</sub>)<sup>(-n)</sup></li>
-                </ul>
-                
-                <h3 class="text-xl font-bold mt-6 mb-4">Flux Equations from Kasen+2002:</h3>
-                <ul class="list-disc list-inside">
-                    <li>Red side (v ≥ 0): F(z)/(2π) = (1/2)r<sub>ph</sub>² + ∫ S(r)[1-f(r)]r dr</li>
-                    <li>Midregion (-v<sub>ph</sub> < v < 0): F(z)/(2π) = (1/2)p₀² + ∫ S(r)[1-f(r)]r dr + ∫ f(r)r dr</li>
-                    <li>Blue side (v ≤ -v<sub>ph</sub>): F(z)/(2π) = ∫ S(r)[1-f(r)]r dr + ∫ f(r)r dr</li>
-                </ul>
-                
-                <h3 class="text-xl font-bold mt-6 mb-4">Key Inversion Formulas:</h3>
-                <ul class="list-disc list-inside">
-                    <li>Equation 7 (Midregion): f(r) = e<sup>(-τ(r))</sup> = 1 - (1/(2|z|))(df/dz)</li>
-                    <li>Equation 9 (Red side): S(r) = -(r<sub>ph</sub>²/(1-f(r)))(1/(2z))(df/dz)</li>
-                    <li>Equation 13 (Blue side): Extension of τ(r) to larger radii</li>
-                </ul>
-                
-                <h3 class="text-xl font-bold mt-6 mb-4">Key Regions of the P-Cygni Profile:</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <h4 class="font-bold text-lg mb-2">Blue Side (v ≤ -v<sub>ph</sub>)</h4>
-                        <p class="mb-2">Pure absorption at velocities higher than the photospheric velocity.</p>
-                        <p>The blue edge of the profile contains information about both the optical depth and source function at large radii.</p>
-                    </div>
-                    
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <h4 class="font-bold text-lg mb-2">Midregion (-v<sub>ph</sub> < v < 0)</h4>
-                        <p class="mb-2">This region directly reveals the optical depth near the photosphere.</p>
-                        <p>The steepness of this region is directly proportional to the optical depth - steeper transitions indicate higher opacity.</p>
-                    </div>
-                    
-                    <div class="bg-red-50 p-4 rounded-lg">
-                        <h4 class="font-bold text-lg mb-2">Red Side (v ≥ 0)</h4>
-                        <p class="mb-2">Pure emission component from scattered photons.</p>
-                        <p>The shape of this region depends on both optical depth and source function.</p>
-                    </div>
-                </div>
-                
-                <h3 class="text-xl font-bold mt-6 mb-4">Conclusions from the Paper:</h3>
-                <ul class="list-disc list-inside">
-                    <li>The midregion slope directly indicates the optical depth near the photosphere - this is independent of the source function.</li>
-                    <li>In the Sobolev approximation, the midregion must always increase (or remain flat) toward the red side.</li>
-                    <li>Emission features cannot peak blueward of the rest wavelength under these assumptions.</li>
-                    <li>If observed profiles violate these constraints, it indicates that one or more assumptions are invalid, such as:
-                        <ul class="list-disc list-inside ml-6 mt-2">
-                            <li>Continuous opacity may be important</li>
-                            <li>The atmosphere may not be spherically symmetric</li>
-                            <li>Line blending may be occurring</li>
-                            <li>Relativistic effects may be significant at high velocities</li>
-                        </ul>
-                    </li>
-                </ul>
+                <h3 class="text-xl font-bold mt-6 mb-4">Model</h3>
+                <p>Spherical atmosphere in homologous expansion, \({v = v_\mathrm{ph}\, z/r_\mathrm{ph}}\), around a sharp photosphere. \(z\) increases away from the observer. Below, \(r_\mathrm{ph} = 1\), \(f\) is flux/continuum, \(\zeta = e^{-\tau}\), and \({s = S/I_\mathrm{ph}.}\)</p>
+                <p class="mt-4">Optical depth:</p>
+                $$\tau(r) = \tau_0\, r^{-n} \quad (r \le r_\mathrm{max})$$
+                <p>Source function, resonance scattering (eqs. 1, 2):</p>
+                $$s(r) = W(r) = \frac{1}{2}\left(1 - \sqrt{1 - \frac{1}{r^2}}\right)$$
+                <p>Source function, power law:</p>
+                $$s(r) = r^{-m}$$
+
+                <h3 class="text-xl font-bold mt-6 mb-4">Line Profile</h3>
+                <p>Red side, \(z \ge 0\) (eq. 8):</p>
+                $$\frac{f(z)}{2} = \frac{1}{2} + \int_{\sqrt{1+z^2}}^{\infty} s\,(1-\zeta)\, r\, dr$$
+                <p>Mid region, \(-1 &lt; z &lt; 0\) (eq. 5):</p>
+                $$\frac{f(z)}{2} = \int_{|z|}^{1} r\, dr + \int_{1}^{\infty} s\,(1-\zeta)\, r\, dr + \int_{1}^{\sqrt{1+z^2}} \zeta\, r\, dr$$
+                <p>Blue side, \(z \le -1\) (eq. 10):</p>
+                $$\frac{f(z)}{2} = \int_{|z|}^{\infty} s\,(1-\zeta)\, r\, dr + \int_{|z|}^{\sqrt{1+z^2}} \zeta\, r\, dr$$
+
+                <h3 class="text-xl font-bold mt-6 mb-4">Inversion</h3>
+                <p>Optical depth for \(1 &lt; r &lt; \sqrt{2}\), from the mid region (eq. 7):</p>
+                $$\zeta\!\left(\sqrt{1+z^2}\right) = 1 - \frac{1}{2|z|}\frac{df}{dz}$$
+                <p>Optical depth for \(r &gt; \sqrt{2}\), from the blue and red sides (eq. 13):</p>
+                $$\begin{aligned}\zeta\!\left(\sqrt{1+z^2}\right) = \zeta(|z|) &amp;- \left[\frac{1}{2z'}\frac{df}{dz'}\right]_{z' = \sqrt{z^2-1}} \\[6pt] &amp;- \left[\frac{1}{2|z'|}\frac{df}{dz'}\right]_{z' = -|z|}\end{aligned}$$
+                <p>Source function, from the red side (eq. 9):</p>
+                $$s\!\left(\sqrt{1+z^2}\right) = -\frac{1}{1-\zeta}\,\frac{1}{2z}\frac{df}{dz}$$
+                <p>Inverted points are not plotted where \(\zeta &lt; 0.001\) (for \(\tau\)) or \({1-\zeta &lt; 0.001}\) (for \(S\)).</p>
             </div>
         </div>
     </main>
 
     <footer class="bg-gray-800 text-white py-8 mt-8">
         <div class="container mx-auto px-4 text-center">
-            <p>&copy; 2024 Sergiy S. Vasylyev. All rights reserved.</p>
+            <p>&copy; 2026 Sergiy S. Vasylyev.</p>
         </div>
     </footer>
 
@@ -272,7 +228,7 @@
         let source_type = "dilution";
         let n_source = 2.0;
         let rmax = 5.0;
-        let show_inversion = false;
+        let show_inversion = true;
         let fixed_y_axis = true;
         let fixed_x_axis = true;
         let velocity_zoom = "profile";
@@ -297,540 +253,213 @@
         const zoomProfileButton = document.getElementById('zoom-profile');
         const zoomFeatureButton = document.getElementById('zoom-feature');
 
-        // Info display elements
-        const infoVph = document.getElementById('info-vph');
-        const infoTau0 = document.getElementById('info-tau0');
-        const infoNTau = document.getElementById('info-n-tau');
-        const infoSourceType = document.getElementById('info-source-type');
-        const infoNSource = document.getElementById('info-n-source');
-        const infoNSourceContainer = document.getElementById('info-n-source-container');
 
-        // Calculation functions
-        function opticalDepth(r) {
-            if (r < 1) {
-                return tau0;
-            }
-            return tau0 * Math.pow(r, -n_tau);
+        // --- Sobolev model: Kasen et al. (2002), ApJ 565, 380 ---
+        // Units: r_ph = 1 and I_ph = 1. z = v / v_ph, positive away from the observer (redshift).
+        // f(z) is the flux divided by the continuum flux, zeta = exp(-tau), s = S / I_ph.
+        function opticalDepth(r, m) {
+            return r > m.rmax ? 0 : m.tau0 * Math.pow(r, -m.n_tau);
         }
 
-        function escapeProb(r) {
-            return Math.exp(-opticalDepth(r));
+        function sourceFunction(r, m) {
+            if (m.source_type === 'dilution') {
+                return 0.5 * (1 - Math.sqrt(Math.max(0, 1 - 1 / (r * r))));   // eq. 2
+            }
+            return Math.pow(r, -m.n_source);
         }
 
-        function dilutionFactor(r) {
-            if (r <= 1) {
-                return 0.5;
+        // Cumulative integrals in u = sqrt(r^2 - 1), so that r dr = u du:
+        //   A(u) = integral of zeta r dr from r = 1 to r(u)
+        //   B(u) = integral of s (1 - zeta) r dr from r(u) to r_max
+        function buildModel(params) {
+            const m = Object.assign({}, params);
+            const N = 4000;
+            m.U = Math.sqrt(m.rmax * m.rmax - 1);
+            m.h = m.U / N;
+            const integrands = u => {
+                const r = Math.min(Math.sqrt(1 + u * u), m.rmax);
+                const zeta = Math.exp(-opticalDepth(r, m));
+                return [zeta * u, sourceFunction(r, m) * (1 - zeta) * u];
+            };
+            m.a = new Float64Array(N + 1); m.b = new Float64Array(N + 1);
+            m.A = new Float64Array(N + 1); m.B = new Float64Array(N + 1);
+            const midA = new Float64Array(N), midB = new Float64Array(N);
+            for (let i = 0; i <= N; i++) {
+                [m.a[i], m.b[i]] = integrands(i * m.h);
+                if (i < N) [midA[i], midB[i]] = integrands((i + 0.5) * m.h);
             }
-            return 0.5 * (1 - Math.sqrt(1 - 1/(r*r)));
+            for (let i = 0; i < N; i++) {
+                m.A[i + 1] = m.A[i] + m.h / 6 * (m.a[i] + 4 * midA[i] + m.a[i + 1]);
+            }
+            for (let i = N - 1; i >= 0; i--) {
+                m.B[i] = m.B[i + 1] + m.h / 6 * (m.b[i] + 4 * midB[i] + m.b[i + 1]);
+            }
+            return m;
         }
 
-        function sourceFunction(r) {
-            if (r < 1) {
-                return 1.0;
-            }
-            
-            if (source_type === "dilution") {
-                return dilutionFactor(r);
-            } else {
-                return Math.pow(r, -n_source);
-            }
+        // Cubic Hermite interpolation of a cumulative integral F with derivative g
+        function interpolate(m, F, g, sign, u) {
+            const i = Math.min(Math.floor(u / m.h), F.length - 2);
+            const t = u / m.h - i;
+            const t2 = t * t, t3 = t2 * t;
+            return (2 * t3 - 3 * t2 + 1) * F[i] + (3 * t2 - 2 * t3) * F[i + 1]
+                + sign * m.h * ((t3 - 2 * t2 + t) * g[i] + (t3 - t2) * g[i + 1]);
         }
 
-        // Improved Gaussian smoothing function for blue side
-        function gaussianSmooth(data, windowSize = 5, sigma = 1.0) {
-            // Only process if we have enough data points
-            if (data.length < windowSize) return data;
-            
-            const result = [...data]; // Create a copy of the original data
-            const halfWindow = Math.floor(windowSize / 2);
-            
-            // Create Gaussian kernel
-            const kernel = [];
-            let kernelSum = 0;
-            for (let i = -halfWindow; i <= halfWindow; i++) {
-                const weight = Math.exp(-(i*i) / (2 * sigma * sigma));
-                kernel.push(weight);
-                kernelSum += weight;
-            }
-            
-            // Normalize kernel
-            for (let i = 0; i < kernel.length; i++) {
-                kernel[i] /= kernelSum;
-            }
-            
-            // Apply smoothing (skip edges)
-            for (let i = halfWindow; i < data.length - halfWindow; i++) {
-                let smoothed = 0;
-                for (let j = -halfWindow; j <= halfWindow; j++) {
-                    smoothed += data[i + j] * kernel[j + halfWindow];
-                }
-                result[i] = smoothed;
-            }
-            
-            return result;
+        function transmitted(m, u) {
+            if (u >= m.U) return m.A[m.A.length - 1] + 0.5 * (u * u - m.U * m.U);
+            return interpolate(m, m.A, m.a, 1, u);
         }
 
-        function calculateFlux(velocity) {
-            // Convert to normalized z-coordinate
-            const z = velocity / vph;
-            
+        function scattered(m, u) {
+            return u >= m.U ? 0 : interpolate(m, m.B, m.b, -1, u);
+        }
+
+        function flux(m, z) {
             if (z >= 0) {
-                // Red side
-                // Photospheric contribution (normalized)
-                let flux = 0.5;
-                
-                // Source term: integrate from √(1+z²) to rmax
-                const r_min = Math.sqrt(1 + z*z);
-                
-                // Integration using finer step size
-                const stepSize = 0.002;
-                let source_term = 0;
-                
-                for (let r = r_min; r <= rmax; r += stepSize) {
-                    const integrand = sourceFunction(r) * (1 - escapeProb(r)) * r;
-                    source_term += integrand * stepSize;
-                }
-                
-                flux += source_term;
-                
-                // Normalize to continuum level (0.5)
-                return flux / 0.5;
-            } 
-            else if (z > -1) {
-                // Midregion
-                // Calculate p₀² = 1 - z²
-                const p0_squared = 1 - z*z;
-                
-                // Direct photospheric contribution
-                let flux = 0.5 * p0_squared;
-                
-                // Source term: integrate from √(z²+1) to rmax
-                const r_min = Math.sqrt(z*z + 1);
-                
-                // Integration using finer step size
-                const stepSize = 0.002;
-                let source_term = 0;
-                
-                for (let r = r_min; r <= rmax; r += stepSize) {
-                    const integrand = sourceFunction(r) * (1 - escapeProb(r)) * r;
-                    source_term += integrand * stepSize;
-                }
-                
-                flux += source_term;
-                
-                // Absorption term: integrate from 1 to √(z²+1)
-                let absorption_term = 0;
-                
-                for (let r = 1; r <= r_min; r += stepSize) {
-                    const integrand = escapeProb(r) * r;
-                    absorption_term += integrand * stepSize;
-                }
-                
-                flux += absorption_term;
-                
-                // Normalize to continuum level (0.5)
-                return flux / 0.5;
-            } 
-            else {
-                // Blue side
-                const abs_z = Math.abs(z);
-                
-                // Calculate r_min consistently with midregion
-                const r_min = Math.sqrt(z*z + 1);
-                let flux = 0;
-                
-                // Use finer step size for better accuracy
-                const stepSize = 0.002;
-                
-                // Source term
-                let source_term = 0;
-                
-                for (let r = r_min; r <= rmax; r += stepSize) {
-                    const integrand = sourceFunction(r) * (1 - escapeProb(r)) * r;
-                    source_term += integrand * stepSize;
-                }
-                
-                flux += source_term;
-                
-                // Handle region between abs_z and r_min
-                if (abs_z < r_min) {
-                    let absorption_term = 0;
-                    
-                    for (let r = abs_z; r <= r_min; r += stepSize) {
-                        const integrand = escapeProb(r) * r;
-                        absorption_term += integrand * stepSize;
-                    }
-                    
-                    flux += absorption_term;
-                }
-                
-                // Normalize to continuum level (0.5)
-                return flux / 0.5;
+                // Red side, eq. 8: unobscured photosphere + source term from r = sqrt(1 + z^2)
+                return 1 + 2 * scattered(m, z);
             }
+            const absz = -z;
+            if (absz < 1) {
+                // Mid region, eq. 5: source term from r = r_ph, so it is constant with z
+                return 1 - z * z + 2 * scattered(m, 0) + 2 * transmitted(m, absz);
+            }
+            // Blue side, eq. 10: both integrals start at r = |z|
+            const u = Math.sqrt(z * z - 1);
+            return 2 * scattered(m, u) + 2 * (transmitted(m, absz) - transmitted(m, u));
         }
+
+        // Inversion of a line profile f(z), using only the profile itself.
+        // In terms of y = z^2, (1 / 2z) df/dz = df/dy, and eqs. 7, 9, 13 give zeta and s at r^2 = 1 + y.
+        function invertProfile(f, rmax) {
+            const M = 200;                                   // cells per unit y
+            const n = Math.round((rmax * rmax - 1) * M);
+            const r = new Float64Array(n), zeta = new Float64Array(n), s = new Float64Array(n);
+            const dRed = new Float64Array(n), dBlue = new Float64Array(n);
+            for (let k = 0; k < n; k++) {
+                const z1 = Math.sqrt(k / M), z2 = Math.sqrt((k + 1) / M);
+                dRed[k] = (f(z2) - f(z1)) * M;
+                dBlue[k] = (f(-z2) - f(-z1)) * M;
+                r[k] = Math.sqrt(1 + (k + 0.5) / M);
+                zeta[k] = k < M ? 1 + dBlue[k]                               // eq. 7
+                                : zeta[k - M] - dRed[k - M] + dBlue[k];      // eq. 13
+                s[k] = -dRed[k] / (1 - zeta[k]);                             // eq. 9
+            }
+            return { r: r, zeta: zeta, s: s };
+        }
+        // --- end of model ---
+
+        const LINE = { model: '#6B21A8', tau: '#CC3311', source: '#0077BB' };
 
         function getVelocityDomain() {
-            if (fixed_x_axis) {
-                // Use fixed values that don't depend on vph
-                if (velocity_zoom === "full") {
-                    return [-30000, 30000];
-                } else if (velocity_zoom === "profile") {
-                    return [-20000, 15000];
-                } else if (velocity_zoom === "feature") {
-                    return [-15000, 10000];
-                } else {
-                    return [-30000, 30000];
-                }
-            } else {
-                // Scale with vph
-                if (velocity_zoom === "full") {
-                    return [-3 * vph, 3 * vph];
-                } else if (velocity_zoom === "profile") {
-                    return [-2 * vph, 1.5 * vph];
-                } else if (velocity_zoom === "feature") {
-                    return [-1.5 * vph, 1 * vph];
-                } else {
-                    return [-3 * vph, 3 * vph];
-                }
-            }
-        }
-        
-        function calculateProfiles() {
-            // Generate velocity grid with many more points
-            const v_domain = getVelocityDomain();
-            
-            // Create velocity arrays for different regions with different densities
-            const bluePoints = 400;  // More points in the blue side
-            const midPoints = 200;   // Good number for midregion
-            const redPoints = 100;   // Fewer points needed for red region
-            
-            // Blue velocities (from domain min to -vph)
-            const blueVelocities = [];
-            for (let i = 0; i < bluePoints; i++) {
-                const v = v_domain[0] + ((-vph) - v_domain[0]) * i / (bluePoints - 1);
-                blueVelocities.push(v);
-            }
-            
-            // Mid velocities (from -vph to 0)
-            const midVelocities = [];
-            for (let i = 0; i < midPoints; i++) {
-                const v = -vph + vph * i / (midPoints - 1);
-                midVelocities.push(v);
-            }
-            
-            // Red velocities (from 0 to domain max)
-            const redVelocities = [];
-            for (let i = 0; i < redPoints; i++) {
-                const v = 0 + (v_domain[1] - 0) * i / (redPoints - 1);
-                redVelocities.push(v);
-            }
-            
-            // Combine all velocities and remove duplicates
-            let velocities = [...blueVelocities, ...midVelocities, ...redVelocities];
-            velocities = [...new Set(velocities)].sort((a, b) => a - b);
-            
-            // Calculate fluxes
-            let fluxes = [];
-            for (const v of velocities) {
-                fluxes.push(calculateFlux(v));
-            }
-            
-            // Apply smoothing only to the blue wing (< -vph) where the buzzsaw appears
-            const blueIndices = velocities.map((v, i) => v < -vph ? i : -1).filter(i => i >= 0);
-            if (blueIndices.length > 0) {
-                const blueFluxes = blueIndices.map(i => fluxes[i]);
-                const smoothedBlueFluxes = gaussianSmooth(blueFluxes, 11, 2.0);
-                
-                // Replace original values with smoothed ones
-                for (let i = 0; i < blueIndices.length; i++) {
-                    fluxes[blueIndices[i]] = smoothedBlueFluxes[i];
-                }
-            }
-            
-            // Store profile data
-            const line_profile = {
-                velocity: velocities,
-                flux: fluxes,
-                z: velocities.map(v => v / vph)
-            };
-            
-            // Calculate physical profiles
-            const r_points = 100;
-            const r_grid = Array.from({length: r_points}, (_, i) => 
-                1 + (rmax - 1) * i / (r_points - 1));
-            
-            const physical_profiles = {
-                r: r_grid,
-                tau: r_grid.map(r => Math.min(10, opticalDepth(r))),
-                source: r_grid.map(r => sourceFunction(r)),
-                escape: r_grid.map(r => escapeProb(r))
-            };
-            
-            // Calculate inversion profile if needed
-            let inversion_profile = null;
-            
-            if (show_inversion) {
-                // Only calculate for midregion where inversion formula applies
-                const midregion_velocities = velocities.filter(v => v < 0 && v > -vph);
-                
-                const inversion_r = [];
-                const inversion_tau = [];
-                
-                for (let i = 0; i < midregion_velocities.length; i++) {
-                    const velocity = midregion_velocities[i];
-                    const z = velocity / vph;
-                    const r = Math.sqrt(1 + z*z);
-                    
-                    // Find nearest indices for numerical derivative
-                    const idx = velocities.findIndex(v => v >= velocity);
-                    if (idx <= 1 || idx >= velocities.length - 1) continue;
-                    
-                    // Calculate flux derivative numerically
-                    const v1 = velocities[idx-1];
-                    const v2 = velocities[idx+1];
-                    const f1 = fluxes[idx-1];
-                    const f2 = fluxes[idx+1];
-                    const df_dv = (f2 - f1) / (v2 - v1);
-                    
-                    // Convert to df/dz
-                    const df_dz = df_dv * vph;
-                    
-                    // Calculate f(r) using equation 7
-                    const f_r = 1 - (1 / (2 * Math.abs(z))) * df_dz;
-                    
-                    // Calculate τ(r) = -ln(f(r))
-                    if (0.0001 <= f_r && f_r <= 0.9999) {
-                        const tau_r = -Math.log(f_r);
-                        inversion_r.push(r);
-                        inversion_tau.push(tau_r);
-                    }
-                }
-                
-                inversion_profile = {
-                    r: inversion_r,
-                    tau: inversion_tau
-                };
-            }
-            
-            return {
-                line_profile: line_profile,
-                physical_profiles: physical_profiles,
-                inversion_profile: inversion_profile
-            };
+            const scale = fixed_x_axis ? 10000 : vph;
+            if (velocity_zoom === 'full') return [-3 * scale, 3 * scale];
+            if (velocity_zoom === 'feature') return [-1.5 * scale, 1 * scale];
+            return [-2 * scale, 1.5 * scale];
         }
 
         function updatePlots() {
-            // Calculate profiles
-            const profiles = calculateProfiles();
+            const m = buildModel({ tau0: tau0, n_tau: n_tau, source_type: source_type, n_source: n_source, rmax: rmax });
+
+            // Line profile
             const v_domain = getVelocityDomain();
-            const flux_range = fixed_y_axis ? [0, 2.0] : [0, Math.max(...profiles.line_profile.flux) * 1.1];
-            
-            // P-Cygni Profile Plot
-            const pcygniPlotData = [
-                // Regions
-                {
-                    x: [v_domain[0], -vph, -vph, v_domain[0]],
-                    y: [flux_range[0], flux_range[0], flux_range[1], flux_range[1]],
-                    fill: 'toself',
-                    fillcolor: 'rgba(0, 0, 255, 0.1)',
-                    line: { width: 0 },
-                    showlegend: false,
-                    hoverinfo: 'none'
-                },
-                {
-                    x: [-vph, 0, 0, -vph],
-                    y: [flux_range[0], flux_range[0], flux_range[1], flux_range[1]],
-                    fill: 'toself',
-                    fillcolor: 'rgba(0, 0, 255, 0.05)',
-                    line: { width: 0 },
-                    showlegend: false,
-                    hoverinfo: 'none'
-                },
-                {
-                    x: [0, v_domain[1], v_domain[1], 0],
-                    y: [flux_range[0], flux_range[0], flux_range[1], flux_range[1]],
-                    fill: 'toself',
-                    fillcolor: 'rgba(255, 0, 0, 0.1)',
-                    line: { width: 0 },
-                    showlegend: false,
-                    hoverinfo: 'none'
-                },
-                // Reference lines
-                {
-                    x: [0, 0],
-                    y: flux_range,
-                    mode: 'lines',
-                    line: { color: 'gray', dash: 'dash' },
-                    name: 'Rest λ'
-                },
-                {
-                    x: [-vph, -vph],
-                    y: flux_range,
-                    mode: 'lines',
-                    line: { color: 'blue', dash: 'dash' },
-                    name: 'v_ph'
-                },
-                {
-                    x: v_domain,
-                    y: [1, 1],
-                    mode: 'lines',
-                    line: { color: 'gray', dash: 'dash' },
-                    name: 'Continuum'
-                },
-                // P-Cygni profile
-                {
-                    x: profiles.line_profile.velocity,
-                    y: profiles.line_profile.flux,
-                    mode: 'lines',
-                    line: { color: 'purple', width: 3 },
-                    name: 'P-Cygni Profile'
-                }
-            ];
-            
-            const pcygniLayout = {
-                xaxis: {
-                    title: {
-                        text: 'Velocity (km/s)',
-                        font: { size: 14, color: '#444' }
-                    },
-                    range: v_domain
-                },
-                yaxis: {
-                    title: {
-                        text: 'Relative Flux',
-                        font: { size: 14, color: '#444' }
-                    },
-                    range: flux_range
-                },
-                margin: { t: 10, r: 10, b: 50, l: 60 },
-                showlegend: true,
-                legend: { x: 0.7, y: 0.1 },
-                annotations: [
-                    {
-                        x: (v_domain[0] + (-vph))/2,
-                        y: flux_range[1] * 0.95,
-                        text: 'Blue Side',
-                        showarrow: false,
-                        font: { size: 12, color: '#444' }
-                    },
-                    {
-                        x: -vph/2,
-                        y: flux_range[1] * 0.95,
-                        text: 'Midregion',
-                        showarrow: false,
-                        font: { size: 12, color: '#444' }
-                    },
-                    {
-                        x: v_domain[1]/4,
-                        y: flux_range[1] * 0.95,
-                        text: 'Red Side',
-                        showarrow: false,
-                        font: { size: 12, color: '#444' }
-                    }
-                ]
-            };
-            
-            Plotly.newPlot('pcygni-plot', pcygniPlotData, pcygniLayout, {responsive: true});
-            
-            // Physical Profiles Plot
-            const physicalPlotData = [
-                // Optical depth
-                {
-                    x: profiles.physical_profiles.r,
-                    y: profiles.physical_profiles.tau,
-                    mode: 'lines',
-                    line: { color: 'red', width: 3 },
-                    name: 'Optical Depth τ(r)'
-                },
-                // Source function
-                {
-                    x: profiles.physical_profiles.r,
-                    y: profiles.physical_profiles.source,
-                    mode: 'lines',
-                    line: { color: 'blue', width: 3 },
-                    name: 'Source Function S(r)/I_ph'
-                },
-                // Escape probability
-                {
-                    x: profiles.physical_profiles.r,
-                    y: profiles.physical_profiles.escape,
-                    mode: 'lines',
-                    line: { color: 'green', width: 3 },
-                    name: 'Escape Probability f(r)'
-                }
-            ];
-            
-            // Add inversion profile if available
-            if (profiles.inversion_profile) {
-                physicalPlotData.push({
-                    x: profiles.inversion_profile.r,
-                    y: profiles.inversion_profile.tau,
-                    mode: 'markers',
-                    marker: {
-                        color: 'purple',
-                        size: 8
-                    },
-                    name: 'τ(r) from Inversion'
-                });
+            const nv = 700;
+            const velocity = Array.from({ length: nv + 1 }, (_, i) => v_domain[0] + (v_domain[1] - v_domain[0]) * i / nv);
+            if (-vph > v_domain[0]) velocity.push(-vph);
+            velocity.sort((a, b) => a - b);
+            const profile = velocity.map(v => flux(m, v / vph));
+            const peak = Math.max(...profile) * 1.1;
+            const flux_range = [0, fixed_y_axis ? Math.max(2, peak) : peak];
+
+            const band = (x0, x1, color) => ({
+                type: 'rect', xref: 'x', yref: 'paper', x0: x0, x1: x1, y0: 0, y1: 1,
+                fillcolor: color, line: { width: 0 }, layer: 'below'
+            });
+            const label = (x0, x1, text) => ({
+                x: (x0 + x1) / 2, y: 0.97, yref: 'paper', text: text, showarrow: false, font: { size: 12, color: '#444' }
+            });
+            const vb = Math.max(-vph, v_domain[0]);
+            const shapes = [band(vb, 0, 'rgba(0, 0, 255, 0.05)'), band(0, v_domain[1], 'rgba(255, 0, 0, 0.08)')];
+            const labels = [label(vb, 0, 'Mid'), label(0, v_domain[1], 'Red')];
+            if (vb > v_domain[0]) {
+                shapes.push(band(v_domain[0], vb, 'rgba(0, 0, 255, 0.12)'));
+                labels.push(label(v_domain[0], vb, 'Blue'));
             }
-            
-            const physicalLayout = {
-                xaxis: {
-                    title: {
-                        text: 'Radius (r/r_ph)',
-                        font: { size: 14, color: '#444' }
-                    },
-                    range: [1, rmax]
-                },
-                yaxis: {
-                    title: {
-                        text: 'Value',
-                        font: { size: 14, color: '#444' }
-                    },
-                    range: [0, 10]
-                },
+
+            Plotly.react('pcygni-plot', [
+                { x: v_domain, y: [1, 1], mode: 'lines', line: { color: 'gray', dash: 'dash', width: 1.5 }, name: 'Continuum', hoverinfo: 'skip' },
+                { x: velocity, y: profile, mode: 'lines', line: { color: LINE.model, width: 3 }, name: 'Line profile' }
+            ], {
+                xaxis: { title: { text: 'Velocity (km/s)' }, range: v_domain, zeroline: false },
+                yaxis: { title: { text: 'Flux / continuum' }, range: flux_range, zeroline: false },
+                margin: { t: 10, r: 10, b: 50, l: 60 },
+                legend: { x: 0.99, y: 0.05, xanchor: 'right', yanchor: 'bottom' },
+                shapes: shapes, annotations: labels
+            }, { responsive: true });
+
+            // Input tau(r) and S(r)
+            const nr = 300;
+            const r = Array.from({ length: nr + 1 }, (_, i) => 1 + (rmax - 1) * i / nr);
+            const tauData = [{ x: r, y: r.map(x => opticalDepth(x, m)), mode: 'lines', line: { color: LINE.tau, width: 3 }, name: 'Input <i>τ</i>(<i>r</i>)' }];
+            const sourceData = [{ x: r, y: r.map(x => sourceFunction(x, m)), mode: 'lines', line: { color: LINE.source, width: 3 }, name: 'Input <i>S</i>(<i>r</i>)' }];
+
+            // tau(r) and S(r) recovered from the line profile
+            if (show_inversion) {
+                const inv = invertProfile(z => flux(m, z), rmax);
+                const tr = [], tv = [], sr = [], sv = [];
+                let next = 1;
+                for (let k = 0; k < inv.r.length; k++) {
+                    if (inv.r[k] < next) continue;
+                    next = inv.r[k] + 0.06;
+                    // tau is not recoverable once zeta = exp(-tau) is close to 0, and S not without a line
+                    if (inv.zeta[k] > 1e-3) { tr.push(inv.r[k]); tv.push(Math.max(0, -Math.log(inv.zeta[k]))); }
+                    if (1 - inv.zeta[k] > 1e-3) { sr.push(inv.r[k]); sv.push(inv.s[k]); }
+                }
+                const marker = { symbol: 'diamond-open', size: 9, color: 'black', line: { width: 1.5 } };
+                tauData.push({ x: tr, y: tv, mode: 'markers', marker: marker, name: 'From inversion' });
+                sourceData.push({ x: sr, y: sv, mode: 'markers', marker: marker, name: 'From inversion' });
+            }
+
+            const layout = (title, top) => ({
+                xaxis: { title: { text: '<i>r</i> / <i>r</i><sub>ph</sub>' }, range: [0.97, Math.min(rmax, 3)], zeroline: false },
+                yaxis: { title: { text: title }, range: [-0.03 * top, 1.08 * top], zeroline: false },
                 margin: { t: 10, r: 10, b: 50, l: 60 },
                 showlegend: true,
-                legend: { x: 0.7, y: 1 }
-            };
-            
-            Plotly.newPlot('physical-plot', physicalPlotData, physicalLayout, {responsive: true});
+                legend: { x: 0.99, y: 0.99, xanchor: 'right', yanchor: 'top' }
+            });
+            Plotly.react('tau-plot', tauData, layout('<i>τ</i>(<i>r</i>)', Math.max(tau0, 0.1)), { responsive: true });
+            Plotly.react('source-plot', sourceData, layout('<i>S</i>(<i>r</i>) / <i>I</i><sub>ph</sub>', sourceFunction(1, m)), { responsive: true });
         }
 
         // Event listeners for UI controls
         tau0Slider.addEventListener('input', (e) => {
             tau0 = parseFloat(e.target.value);
             tau0Value.textContent = tau0;
-            infoTau0.textContent = tau0.toFixed(1);
             updatePlots();
         });
 
         nTauSlider.addEventListener('input', (e) => {
             n_tau = parseFloat(e.target.value);
             nTauValue.textContent = n_tau;
-            infoNTau.textContent = n_tau.toFixed(1);
             updatePlots();
         });
 
         vphSlider.addEventListener('input', (e) => {
             vph = parseFloat(e.target.value);
             vphValue.textContent = vph;
-            infoVph.textContent = vph;
             updatePlots();
         });
 
         sourceTypeSelect.addEventListener('change', (e) => {
             source_type = e.target.value;
             nSourceSlider.disabled = (source_type !== 'power');
-            infoSourceType.textContent = (source_type === 'dilution') ? 'Dilution factor' : 'Power law';
-            infoNSourceContainer.style.display = (source_type === 'power') ? 'block' : 'none';
             updatePlots();
         });
 
         nSourceSlider.addEventListener('input', (e) => {
             n_source = parseFloat(e.target.value);
             nSourceValue.textContent = n_source;
-            infoNSource.textContent = n_source.toFixed(1);
             updatePlots();
         });
 
